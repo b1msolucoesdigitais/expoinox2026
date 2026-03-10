@@ -44,7 +44,7 @@ export default function SejaUmExpositorPage() {
               </Text>
               <List spacing={3}>
                 <ListItem><ListIcon as={CheckCircleIcon} color="green.500" />Estandes a partir de 9m²</ListItem>
-                <ListItem><ListIcon as={CheckCircleIcon} color="green.500" />Acesso à Rodada de Negócios</ListItem>
+                <ListItem><ListIcon as={CheckCircleIcon} color="green.500" />Acesso à Agenda de Negócios</ListItem>
                 <ListItem><ListIcon as={CheckCircleIcon} color="green.500" />Visibilidade para grandes players</ListItem>
               </List>
             </Box>

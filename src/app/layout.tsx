@@ -12,11 +12,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL("https://expoinox.com.br"),
   title: {
-    default: "Expo Inox 2026 | A Maior Feira de Negócios do Leste Mineiro",
+    default: "Expo Inox 2026 | Uma grande feira de negócios no Vale do Aço",
     template: "%s | Expo Inox 2026",
   },
   description:
-    "Participe da Expo Inox 2026. De 4 a 6 de junho na Praça 1º de Maio, Timóteo - MG. A maior feira de negócios do Leste Mineiro, com expositores, rodada de negócios, conteúdos técnicos e shows de encerramento.",
+    "Participe da Expo Inox 2026. De 4 a 6 de junho na Praça 1º de Maio, Timóteo - MG. Uma grande feira de negócios no Vale do Aço, com expositores, agenda de negócios, conteúdos técnicos e shows de encerramento.",
   keywords: [
     "Expo Inox",
     "Expo Inox 2026",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "/",
     siteName: "Expo Inox 2026",
-    title: "Expo Inox 2026 | A Maior Feira de Negócios do Leste Mineiro",
+    title: "Expo Inox 2026 | Uma grande feira de negócios no Vale do Aço",
     description:
-      "Expo Inox 2026, de 4 a 6 de junho na Praça 1º de Maio em Timóteo - MG. Encontre expositores, negócios, conteúdo técnico e shows em um único evento.",
+      "Expo Inox 2026, de 4 a 6 de junho na Praça 1º de Maio em Timóteo - MG. Encontre expositores, agenda de negócios, conteúdo técnico e shows em um único evento.",
     images: [
       {
         url: "/feirastands.png",
@@ -54,9 +54,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expo Inox 2026 | A Maior Feira de Negócios do Leste Mineiro",
+    title: "Expo Inox 2026 | Uma grande feira de negócios no Vale do Aço",
     description:
-      "Participe da Expo Inox 2026, o principal encontro de negócios do Leste Mineiro.",
+      "Participe da Expo Inox 2026, uma grande feira de negócios no Vale do Aço.",
     images: ["/feirastands.png"],
   },
   robots: {

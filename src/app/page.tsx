@@ -78,31 +78,39 @@ export default function Home() {
         <Container maxW="container.xl" position="relative" zIndex={2}>
           <Stack direction={{ base: 'column', md: 'row' }} align="center" justify="flex-start" spacing={{ base: 8, md: 12 }}>
             {/* Left Content */}
-            <Stack spacing={8} align="flex-start" textAlign="left" maxW="2xl">
+            <Stack spacing={8} align="flex-start" textAlign="left" maxW="3xl">
               <Heading
                 as="h1"
-                size="2xl"
+                fontSize={{ base: '3xl', md: '4xl', lg: '5xl' }}
                 fontWeight="bold"
                 letterSpacing="tight"
+                lineHeight={{ base: 1.05, md: 1 }}
                 textTransform="uppercase"
                 color="white"
               >
-                A Maior Feira de Negócios <br />
+                UMA GRANDE FEIRA DE <br />
+                NEGÓCIOS NO VALE DO AÇO <br />
                 <Text as="span" color="brand.yellow400">
-                  do Leste Mineiro
+                  GERAÇÃO DE OPORTUNIDADES VOCÊ ENCONTRA AQUI
                 </Text>
               </Heading>
               <Text fontSize="xl" color="gray.100">
                 Conectando Indústria, Comércio e Serviços em um evento único.
                 Oportunidades reais de networking e crescimento para sua empresa.
               </Text>
-              <Stack direction={{ base: 'column', sm: 'row' }} spacing={4}>
+              <Flex
+                direction={{ base: 'column', md: 'row' }}
+                wrap={{ base: 'wrap', md: 'nowrap' }}
+                gap={4}
+                w="full"
+              >
                 <Button
                   as={NextLink}
                   href="/seja-um-patrocinador"
                   size="lg"
                   colorScheme="yellow"
-                  px={8}
+                  px={6}
+                  flex={{ base: 'unset', md: 1 }}
                 >
                   Seja um Patrocinador
                 </Button>
@@ -113,12 +121,26 @@ export default function Home() {
                   variant="outline"
                   colorScheme="whiteAlpha"
                   color="white"
-                  px={8}
+                  px={6}
+                  flex={{ base: 'unset', md: 1 }}
                   _hover={{ bg: 'whiteAlpha.200' }}
                 >
                   Seja um Expositor
                 </Button>
-              </Stack>
+                <Button
+                  as={NextLink}
+                  href="/agenda-de-negocios"
+                  size="lg"
+                  variant="outline"
+                  colorScheme="whiteAlpha"
+                  color="white"
+                  px={6}
+                  flex={{ base: 'unset', md: 1 }}
+                  _hover={{ bg: 'whiteAlpha.200' }}
+                >
+                  Agenda de Negócios
+                </Button>
+              </Flex>
             </Stack>
 
             {/* Right Content - Play Button */}
@@ -227,9 +249,9 @@ export default function Home() {
             />
             <FeatureCard
               iconSrc="/icone3.png"
-              title="Rodada de Negócios"
+              title="Agenda de Negócios"
               text="Conecte-se com grandes players e feche parcerias."
-              href="/rodada-de-negocios"
+              href="/agenda-de-negocios"
               cta="Cadastre-se"
             />
             <FeatureCard

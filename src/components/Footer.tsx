@@ -19,7 +19,7 @@ export default function Footer() {
               mb={3}
             />
             <Text fontSize={'sm'}>
-              A maior feira de negócios do Leste Mineiro.
+              Uma grande feira de negócios no Vale do Aço.
             </Text>
             <Stack direction="row" spacing={4} mt={3} align="center">
               <Link href={'https://www.instagram.com/expoinox'} isExternal>
@@ -110,4 +110,3 @@ export default function Footer() {
     </Box>
   )
 }
-

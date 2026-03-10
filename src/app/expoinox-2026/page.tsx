@@ -19,7 +19,7 @@ export default function ExpoInox2026Page() {
     <Box>
       <PageHeader
         title="Expo Inox 2026"
-        subtitle="Conheça a história, a evolução e o impacto da maior feira de negócios do Leste Mineiro."
+        subtitle="Conheça a história, a evolução e o impacto de uma grande feira de negócios no Vale do Aço."
       />
 
       <Container maxW="container.xl" py={16}>

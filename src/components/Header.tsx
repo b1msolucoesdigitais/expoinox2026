@@ -43,7 +43,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: 'Seja um Patrocinador', href: '/seja-um-patrocinador' },
     ],
   },
-  { label: 'Rodada de Negócios', href: '/rodada-de-negocios' },
+  { label: 'Agenda de Negócios', href: '/agenda-de-negocios' },
   { label: 'Compre seu Ingresso', href: '/compre-seu-ingresso' },
   { label: 'Mini Cursos', href: '/mini-cursos' },
   { label: 'Palestras', href: '/palestras' },
