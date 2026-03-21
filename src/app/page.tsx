@@ -209,7 +209,7 @@ export default function Home() {
               px={10}
               onClick={() =>
                 window.open(
-                  'https://ticket.maisvip.com.br/loja/comprar/46/expoinox-2026',
+                  'https://checkout.maisvip.com.br/expoinox-2026',
                   '_blank'
                 )
               }
