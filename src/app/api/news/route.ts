@@ -1,6 +1,20 @@
 import { NextResponse } from 'next/server';
 import { XMLParser } from 'fast-xml-parser';
 
+type FeedText = string | { content?: string };
+
+type FeedItem = {
+  title?: string;
+  link?: string;
+  pubDate?: string;
+  description?: FeedText;
+  'content:encoded'?: FeedText;
+};
+
+function getFeedText(value: FeedText | undefined) {
+  return typeof value === 'string' ? value : value?.content;
+}
+
 export async function GET() {
   try {
     const response = await fetch('https://maisvip.com.br/categoria/expoinox/feed/gn', {
@@ -22,7 +36,11 @@ export async function GET() {
     });
     const jsonObj = parser.parse(xmlData);
 
-    const items = jsonObj.rss.channel.item.map((item: any) => {
+    const feedItems = Array.isArray(jsonObj.rss?.channel?.item)
+      ? (jsonObj.rss.channel.item as FeedItem[])
+      : [];
+
+    const items = feedItems.map((item) => {
       let imageUrl = '/placeholder-news.jpg';
 
       // Extract image from content:encoded
@@ -31,27 +49,25 @@ export async function GET() {
       // Let's check how it parses 'content:encoded'. Usually it's just a string if not configured otherwise.
       // Based on previous debug, it was just a string.
 
-      const contentEncoded = item['content:encoded'];
-      if (contentEncoded) {
-        // fast-xml-parser with cdataPropName puts content in a property
-        const htmlContent = typeof contentEncoded === 'string' ? contentEncoded : contentEncoded.content;
-
-        if (htmlContent) {
-          const imgMatch = htmlContent.match(/<img[^>]+src="([^">]+)"/);
-          if (imgMatch) {
-            imageUrl = imgMatch[1];
-          }
+      const htmlContent = getFeedText(item['content:encoded']);
+      if (htmlContent) {
+        const imgMatch = htmlContent.match(/<img[^>]+src="([^">]+)"/);
+        if (imgMatch) {
+          imageUrl = imgMatch[1];
         }
       }
 
-      const descriptionContent = typeof item.description === 'string' ? item.description : item.description?.content;
+      const descriptionContent = getFeedText(item.description);
+      const description = descriptionContent
+        ? `${descriptionContent.replace(/<[^>]*>/g, '').slice(0, 150)}...`
+        : '';
 
       return {
         title: item.title,
         link: item.link,
         pubDate: item.pubDate,
         image: imageUrl,
-        description: descriptionContent?.replace(/<[^>]*>/g, '').slice(0, 150) + '...',
+        description,
       };
     });
 

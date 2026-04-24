@@ -1,6 +1,6 @@
 'use client'
 
-import { extendTheme } from '@chakra-ui/react'
+import { extendTheme, type StyleFunctionProps } from '@chakra-ui/react'
 
 const colors = {
   brand: {
@@ -42,7 +42,7 @@ const theme = extendTheme({
         borderRadius: 'none', // Geometric feel
       },
       variants: {
-        solid: (props: any) => ({
+        solid: (props: StyleFunctionProps) => ({
           bg: props.colorScheme === 'yellow' ? 'brand.yellow400' : 'brand.500',
           color: props.colorScheme === 'yellow' ? 'gray.900' : 'white',
           _hover: {

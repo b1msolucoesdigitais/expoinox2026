@@ -1,6 +1,6 @@
 'use client'
 
-import { Box, Container, Stack, Text, Heading, SimpleGrid } from '@chakra-ui/react'
+import { Box, Container, Stack, Text, Heading } from '@chakra-ui/react'
 import PageHeader from '@/components/PageHeader'
 import GenericForm, { FormField } from '@/components/GenericForm'
 
