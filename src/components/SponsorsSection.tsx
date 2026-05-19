@@ -1,13 +1,15 @@
 'use client'
 
 import { Box, Container, Text, Image, Stack, Flex } from '@chakra-ui/react'
+import type { FlexProps } from '@chakra-ui/react'
+import type { ReactNode } from 'react'
 
 interface SponsorGroupProps {
     title: string
-    children: React.ReactNode
-    gap?: number | { base?: number; md?: number }
-    justify?: string | { base?: string; md?: string }
-    wrap?: string | { base?: string; md?: string }
+    children: ReactNode
+    gap?: FlexProps['gap']
+    justify?: FlexProps['justify']
+    wrap?: FlexProps['wrap']
 }
 
 const SponsorGroup = ({
