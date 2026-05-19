@@ -5,9 +5,18 @@ import { Box, Container, Text, Image, Stack, Flex } from '@chakra-ui/react'
 interface SponsorGroupProps {
     title: string
     children: React.ReactNode
+    gap?: number | { base?: number; md?: number }
+    justify?: string | { base?: string; md?: string }
+    wrap?: string | { base?: string; md?: string }
 }
 
-const SponsorGroup = ({ title, children }: SponsorGroupProps) => (
+const SponsorGroup = ({
+    title,
+    children,
+    gap = 8,
+    justify = 'center',
+    wrap = 'wrap',
+}: SponsorGroupProps) => (
     <Stack align="center" spacing={4} w="full">
         <Text
             fontSize="xs"
@@ -19,9 +28,9 @@ const SponsorGroup = ({ title, children }: SponsorGroupProps) => (
             {title}
         </Text>
         <Flex
-            wrap="wrap"
-            gap={8}
-            justify="center"
+            wrap={wrap}
+            gap={gap}
+            justify={justify}
             align="center"
             w="full"
         >
@@ -36,56 +45,70 @@ export default function SponsorsSection() {
             <Container maxW="6xl">
                 <Stack spacing={{ base: 12, md: 10 }}>
 
-                    {/* Row 1: Diamante & Ouro */}
+                    {/* Row 1: Diamante & Patrocínio */}
                     <Flex
                         direction={{ base: 'column', md: 'row' }}
                         gap={{ base: 8, md: 12 }}
                         align={{ base: 'center', md: 'flex-start' }}
                     >
-                        {/* Diamante - Takes less space */}
                         <Box flex={{ base: 'auto', md: 1 }} w="full">
                             <SponsorGroup title="Patrocínio Diamante">
                                 <Image
                                     src="/logos/aperam.png"
                                     alt="Aperam"
-                                    h="60px"
+                                    h="46px"
                                     objectFit="contain"
                                 />
                             </SponsorGroup>
                         </Box>
 
-                        {/* Ouro - Takes more space */}
-                        <Box flex={{ base: 'auto', md: 2 }} w="full">
-                            <SponsorGroup title="Patrocínio Ouro">
+                        <Box flex={{ base: 'auto', md: 2.4 }} w="full">
+                            <SponsorGroup
+                                title="Patrocínio"
+                                gap={{ base: 6, md: 4 }}
+                                justify={{ base: 'center', md: 'space-between' }}
+                                wrap={{ base: 'wrap', md: 'nowrap' }}
+                            >
                                 <Image
-                                    src="/logos/grupoconnectta.jpeg"
-                                    alt="GRUPO CONECTTA"
-                                    h="50px"
+                                    src="/logos/vale.png"
+                                    alt="Vale"
+                                    h={{ base: '44px', md: '40px' }}
+                                    objectFit="contain"
+                                />
+                                <Image
+                                    src="/logos/copasa.png"
+                                    alt="Copasa"
+                                    h={{ base: '44px', md: '40px' }}
                                     objectFit="contain"
                                 />
                                 <Image
                                     src="/logos/unimedvaledoaco.png"
-                                    alt="Unimed Vale do Aço"
-                                    h="50px"
+                                    alt="Unimed"
+                                    h={{ base: '44px', md: '40px' }}
                                     objectFit="contain"
                                 />
                                 <Image
                                     src="/logos/anhanguera.png"
-                                    alt="Faculdade Anhanguera"
-                                    h="50px"
+                                    alt="Anhanguera"
+                                    h={{ base: '44px', md: '40px' }}
+                                    objectFit="contain"
+                                />
+                                <Image
+                                    src="/logos/paladar.png"
+                                    alt="Paladar"
+                                    h={{ base: '44px', md: '40px' }}
                                     objectFit="contain"
                                 />
                             </SponsorGroup>
                         </Box>
                     </Flex>
 
-                    {/* Row 2: Apoio, Cerveja & Rádio */}
+                    {/* Row 2: Apoio, Promoção, Cerveja e Internet */}
                     <Flex
                         direction={{ base: 'column', md: 'row' }}
                         gap={{ base: 8, md: 12 }}
                         align={{ base: 'center', md: 'flex-start' }}
                     >
-                        {/* Apoio - Comes first and takes much more space */}
                         <Box flex={{ base: 'auto', md: 3 }} w="full">
                             <SponsorGroup title="Apoio">
                                 <Image
@@ -101,21 +124,25 @@ export default function SponsorsSection() {
                                     objectFit="contain"
                                 />
                                 <Image
-                                    src="/logos/fiemg.jpeg"
-                                    alt="FIEMG Vale do Aço"
-                                    h="40px"
-                                    objectFit="contain"
-                                />
-                                <Image
-                                    src="/logos/sindimiva.jpeg"
-                                    alt="SINDIMIVA"
+                                    src="/logos/unimidia.png"
+                                    alt="Unimídia"
                                     h="40px"
                                     objectFit="contain"
                                 />
                             </SponsorGroup>
                         </Box>
 
-                        {/* Cerveja Oficial */}
+                        <Box flex={{ base: 'auto', md: 1 }} w="full">
+                            <SponsorGroup title="Promoção">
+                                <Image
+                                    src="/logos/vox97.png"
+                                    alt="Vox 97"
+                                    h="50px"
+                                    objectFit="contain"
+                                />
+                            </SponsorGroup>
+                        </Box>
+
                         <Box flex={{ base: 'auto', md: 1 }} w="full">
                             <SponsorGroup title="Cerveja Oficial">
                                 <Image
@@ -127,12 +154,11 @@ export default function SponsorsSection() {
                             </SponsorGroup>
                         </Box>
 
-                        {/* Rádio Oficial */}
                         <Box flex={{ base: 'auto', md: 1 }} w="full">
-                            <SponsorGroup title="Rádio Oficial">
+                            <SponsorGroup title="Internet Oficial">
                                 <Image
-                                    src="/logos/vox97.png"
-                                    alt="Vox FM"
+                                    src="/logos/claro.png"
+                                    alt="Claro"
                                     h="50px"
                                     objectFit="contain"
                                 />
