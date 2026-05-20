@@ -18,10 +18,13 @@ import {
   ModalBody,
   ModalCloseButton,
   Icon,
+  Badge,
+  Divider,
+  HStack,
+  VStack,
 } from '@chakra-ui/react'
 import NextLink from 'next/link'
 import { FaPlay } from 'react-icons/fa'
-import StatsSection from '@/components/StatsSection'
 import NewsSection from '@/components/NewsSection'
 
 export default function Home() {
@@ -98,49 +101,7 @@ export default function Home() {
                 Conectando Indústria, Comércio e Serviços em um evento único.
                 Oportunidades reais de networking e crescimento para sua empresa.
               </Text>
-              <Flex
-                direction={{ base: 'column', md: 'row' }}
-                wrap={{ base: 'wrap', md: 'nowrap' }}
-                gap={4}
-                w="full"
-              >
-                <Button
-                  as={NextLink}
-                  href="/seja-um-patrocinador"
-                  size="lg"
-                  colorScheme="yellow"
-                  px={6}
-                  flex={{ base: 'unset', md: 1 }}
-                >
-                  Seja um Patrocinador
-                </Button>
-                <Button
-                  as={NextLink}
-                  href="/seja-um-expositor"
-                  size="lg"
-                  variant="outline"
-                  colorScheme="whiteAlpha"
-                  color="white"
-                  px={6}
-                  flex={{ base: 'unset', md: 1 }}
-                  _hover={{ bg: 'whiteAlpha.200' }}
-                >
-                  Seja um Expositor
-                </Button>
-                <Button
-                  as={NextLink}
-                  href="/agenda-de-negocios"
-                  size="lg"
-                  variant="outline"
-                  colorScheme="whiteAlpha"
-                  color="white"
-                  px={6}
-                  flex={{ base: 'unset', md: 1 }}
-                  _hover={{ bg: 'whiteAlpha.200' }}
-                >
-                  Agenda de Negócios
-                </Button>
-              </Flex>
+
             </Stack>
 
             {/* Right Content - Play Button */}
@@ -223,74 +184,12 @@ export default function Home() {
       {/* Sobre a Feira / Destaque Institucional */}
       <AboutSection />
 
-      {/* Animated Numbers Section */}
-      <StatsSection />
 
       {/* News Section */}
       <NewsSection />
 
-      {/* Stats & Quick Links Grid */}
-      <Box py={20} bg="gray.50">
-        <Container maxW="container.xl">
-          <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={10}>
-            <FeatureCard
-              iconSrc="/icone1.png"
-              title="+30 Mil Visitantes"
-              text="Público qualificado e interessado em novidades do mercado."
-              href="/a-feira"
-              cta="Saiba mais"
-            />
-            <FeatureCard
-              iconSrc="/icone2.png"
-              title="Garanta seu Stand"
-              text="Espaços exclusivos no Pavilhão da Indústria e Comércio."
-              href="/seja-um-expositor"
-              cta="Reserve agora"
-            />
-            <FeatureCard
-              iconSrc="/icone3.png"
-              title="Agenda de Negócios"
-              text="Conecte-se com grandes players e feche parcerias."
-              href="/agenda-de-negocios"
-              cta="Cadastre-se"
-            />
-            <FeatureCard
-              iconSrc="/icone4.png"
-              title="Palestras"
-              text="Conteúdo relevante com especialistas renomados."
-              href="/palestras"
-              cta="Ver programação"
-            />
-            <FeatureCard
-              iconSrc="/icone5.png"
-              title="Mini Cursos"
-              text="Capacitação rápida e prática para você e sua equipe."
-              href="/mini-cursos"
-              cta="Inscreva-se"
-            />
-            {/* Placeholder for another card or just 5 items */}
-            <Box
-              bg="brand.500"
-              color="white"
-              p={8}
-              rounded="lg"
-              display="flex"
-              flexDirection="column"
-              justifyContent="center"
-              alignItems="center"
-              textAlign="center"
-            >
-              <Heading size="md" mb={4}>
-                SHOWS E ATRAÇÕES
-              </Heading>
-              <Text mb={6}>Confira a programação cultural completa.</Text>
-              <Button as={NextLink} href="/compre-seu-ingresso" colorScheme="yellow" size="sm">
-                VER SHOWS
-              </Button>
-            </Box>
-          </SimpleGrid>
-        </Container>
-      </Box>
+      {/* Programação Section */}
+      <ProgramacaoSection />
 
       {/* Media Section: Video & Map */}
       <Box py={20}>
@@ -505,6 +404,207 @@ function AboutSection() {
             />
           </Box>
         </SimpleGrid>
+      </Container>
+    </Box>
+  )
+}
+
+// ─── Programação ────────────────────────────────────────────────────────────
+
+const SCHEDULE = [
+  {
+    day: '04',
+    weekday: 'Quinta-feira',
+    date: '04 de Junho',
+    events: [
+      { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos – início oficial da Expo Inox 2026.' },
+      { time: '18h00 – 23h00', label: 'Exibição dos Estandes', type: 'exposicao', desc: 'Pavilhões de Indústria, Comércio e Serviços abertos ao público.' },
+      { time: '23h00', label: 'Show de Abertura', type: 'show', desc: 'Banda a confirmar – aquece o palco principal.' },
+      { time: '00h00', label: 'Show Principal · Israel Salazar', type: 'showprincipal', desc: 'A grande atração da noite de quinta-feira.' },
+      { time: '01h30', label: 'Encerramento', type: 'encerramento', desc: 'Encerramento das atividades do primeiro dia.' },
+    ],
+  },
+  {
+    day: '05',
+    weekday: 'Sexta-feira',
+    date: '05 de Junho',
+    events: [
+      { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos para o segundo dia de evento.' },
+      { time: '18h00 – 23h00', label: 'Exibição dos Estandes', type: 'exposicao', desc: 'Pavilhões de Indústria, Comércio e Serviços abertos ao público.' },
+      { time: '23h00', label: 'Show de Abertura', type: 'show', desc: 'Banda a confirmar – aquece o palco principal.' },
+      { time: '01h00', label: 'Show Principal · Dino Fonseca', type: 'showprincipal', desc: 'A grande atração da noite de sexta-feira.' },
+      { time: '03h00', label: 'Encerramento', type: 'encerramento', desc: 'Encerramento das atividades do segundo dia.' },
+    ],
+  },
+  {
+    day: '06',
+    weekday: 'Sábado',
+    date: '06 de Junho',
+    events: [
+      { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos para o grande dia final.' },
+      { time: '18h00 – 23h00', label: 'Exibição dos Estandes', type: 'exposicao', desc: 'Pavilhões de Indústria, Comércio e Serviços abertos ao público.' },
+      { time: '23h00', label: 'Show de Abertura', type: 'show', desc: 'Banda a confirmar – aquece o palco principal.' },
+      { time: '01h00', label: 'Show Principal · Alexandre Pires', type: 'showprincipal', desc: 'A grande atração da noite de encerramento.' },
+      { time: '04h00', label: 'Encerramento Oficial', type: 'encerramento', desc: 'Encerramento da 8ª edição da Expo Inox.' },
+    ],
+  },
+]
+
+const TYPE_CONFIG: Record<string, { color: string; label: string }> = {
+  abertura:      { color: 'yellow', label: 'Abertura' },
+  exposicao:     { color: 'purple', label: 'Exposição' },
+  palestra:      { color: 'blue',   label: 'Palestra' },
+  negocios:      { color: 'green',  label: 'Negócios' },
+  show:          { color: 'pink',   label: 'Show' },
+  showprincipal: { color: 'orange', label: '⭐ Show Principal' },
+  curso:         { color: 'cyan',   label: 'Mini Curso' },
+  encerramento:  { color: 'gray',   label: 'Encerramento' },
+}
+
+function ProgramacaoSection() {
+  return (
+    <Box
+      id="programacao"
+      py={20}
+      bgGradient="linear(to-br, brand.900, #1a0a3d)"
+      color="white"
+      position="relative"
+      overflow="hidden"
+    >
+      <Box
+        position="absolute" top="-80px" right="-80px"
+        w="400px" h="400px" rounded="full"
+        bg="whiteAlpha.50" pointerEvents="none"
+      />
+      <Box
+        position="absolute" bottom="-60px" left="-60px"
+        w="300px" h="300px" rounded="full"
+        bg="whiteAlpha.50" pointerEvents="none"
+      />
+
+      <Container maxW="container.xl" position="relative" zIndex={1}>
+        <VStack spacing={3} mb={14} textAlign="center">
+          <Badge colorScheme="yellow" fontSize="xs" px={3} py={1} rounded="full" letterSpacing="widest">
+            04 · 05 · 06 DE JUNHO DE 2026
+          </Badge>
+          <Heading size="2xl" fontWeight="extrabold" letterSpacing="tight">
+            PROGRAMAÇÃO OFICIAL
+          </Heading>
+          <Box w="60px" h="3px" bg="brand.yellow400" rounded="full" />
+          <Text fontSize="md" color="whiteAlpha.700" maxW="lg">
+            Confira a grade completa de atividades, palestras, shows e exposições ao longo dos três dias de evento.
+          </Text>
+        </VStack>
+
+        <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={8}>
+          {SCHEDULE.map((day, di) => (
+            <Box
+              key={day.day}
+              bg="whiteAlpha.100"
+              backdropFilter="blur(12px)"
+              rounded="2xl"
+              overflow="hidden"
+              border="1px solid"
+              borderColor="whiteAlpha.200"
+              _hover={{ borderColor: 'brand.yellow400', transform: 'translateY(-4px)' }}
+              transition="all 0.3s"
+            >
+              <Box
+                bgGradient={
+                  di === 0
+                    ? 'linear(to-r, brand.yellow400, yellow.300)'
+                    : di === 1
+                    ? 'linear(to-r, brand.500, purple.500)'
+                    : 'linear(to-r, purple.700, brand.900)'
+                }
+                px={6}
+                py={5}
+              >
+                <HStack justify="space-between" align="flex-end">
+                  <Box>
+                    <Text
+                      fontSize="xs"
+                      fontWeight="bold"
+                      textTransform="uppercase"
+                      letterSpacing="widest"
+                      color={di === 0 ? 'brand.900' : 'whiteAlpha.800'}
+                    >
+                      {day.weekday}
+                    </Text>
+                    <Heading
+                      size="3xl"
+                      fontWeight="black"
+                      color={di === 0 ? 'brand.900' : 'white'}
+                      lineHeight={1}
+                    >
+                      {day.day}
+                    </Heading>
+                    <Text fontSize="sm" color={di === 0 ? 'brand.900' : 'whiteAlpha.800'}>
+                      {day.date}
+                    </Text>
+                  </Box>
+                  <Text fontSize="5xl" opacity={0.2} fontWeight="black" color={di === 0 ? 'brand.900' : 'white'}>
+                    {['01', '02', '03'][di]}
+                  </Text>
+                </HStack>
+              </Box>
+
+              <Stack spacing={0} px={5} py={5}>
+                {day.events.map((ev, ei) => (
+                  <Box key={ei}>
+                    <HStack spacing={4} py={3} align="flex-start">
+                      <Box minW="44px">
+                        <Text fontSize="xs" fontWeight="bold" color="brand.yellow400" letterSpacing="wide">
+                          {ev.time}
+                        </Text>
+                      </Box>
+                      <VStack spacing={0} align="center" minW="14px">
+                        <Box w="10px" h="10px" rounded="full" bg="brand.yellow400" mt="3px" flexShrink={0} />
+                        {ei < day.events.length - 1 && (
+                          <Box w="2px" bg="whiteAlpha.200" flex={1} minH="28px" />
+                        )}
+                      </VStack>
+                      <Box flex={1}>
+                        <Badge
+                          colorScheme={TYPE_CONFIG[ev.type].color}
+                          fontSize="9px"
+                          px={2}
+                          py={0.5}
+                          rounded="full"
+                          textTransform="uppercase"
+                          letterSpacing="wide"
+                          mb={1}
+                        >
+                          {TYPE_CONFIG[ev.type].label}
+                        </Badge>
+                        <Text fontSize="sm" fontWeight="bold" color="white" lineHeight="short">
+                          {ev.label}
+                        </Text>
+                        <Text fontSize="xs" color="whiteAlpha.600" mt={0.5}>
+                          {ev.desc}
+                        </Text>
+                      </Box>
+                    </HStack>
+                    {ei < day.events.length - 1 && <Divider borderColor="whiteAlpha.100" />}
+                  </Box>
+                ))}
+              </Stack>
+            </Box>
+          ))}
+        </SimpleGrid>
+
+        <Flex justify="center" mt={12}>
+          <Button
+            as={NextLink}
+            href="/compre-seu-ingresso"
+            colorScheme="yellow"
+            size="lg"
+            px={12}
+            fontWeight="bold"
+          >
+            COMPRAR INGRESSOS
+          </Button>
+        </Flex>
       </Container>
     </Box>
   )
