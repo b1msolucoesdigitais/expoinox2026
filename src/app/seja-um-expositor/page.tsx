@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Container, Stack, Text, Heading, SimpleGrid, List, ListItem, ListIcon, Image } from "@chakra-ui/react"
+import { Box, Container, Stack, Text, Heading, SimpleGrid, List, ListItem, ListIcon, Image, Link } from "@chakra-ui/react"
 import PageHeader from '@/components/PageHeader'
 import { CheckCircleIcon } from '@chakra-ui/icons'
 import GenericForm, { FormField } from '@/components/GenericForm'
@@ -29,7 +29,7 @@ export default function SejaUmExpositorPage() {
     <Box>
       <PageHeader 
         title="Seja um Expositor" 
-        subtitle="Exponha sua marca para mais de 30 mil visitantes qualificados." 
+        subtitle="Exponha sua marca para um público previsto de 35 mil visitantes." 
       />
       
       <Container maxW="container.xl" py={16}>
@@ -65,7 +65,7 @@ export default function SejaUmExpositorPage() {
             <Box p={8} bg="blue.50" rounded="xl">
               <Heading size="md" mb={4} color="brand.600">Pavilhão de Tecnologia</Heading>
               <Text mb={4}>
-                Novidade da Expo Inox 2026: um espaço exclusivo para empresas de tecnologia com foco 100% na criação e expansão do setor.
+                Um espaço exclusivo para empresas de tecnologia com foco 100% na criação e expansão do setor.
               </Text>
               <List spacing={3}>
                 <ListItem><ListIcon as={CheckCircleIcon} color="green.500" />Ambiente voltado para inovação e soluções digitais.</ListItem>
@@ -85,7 +85,7 @@ export default function SejaUmExpositorPage() {
               <Box bg="brand.900" color="white" rounded="2xl" overflow="hidden">
                 <Image
                   src="/standpadrao.png"
-                  alt="Stand Padrão - Expo Inox 2026"
+                  alt="Stand Padrão - Expo Inox 2027"
                   w="full"
                   h="260px"
                   objectFit="cover"
@@ -111,7 +111,7 @@ export default function SejaUmExpositorPage() {
               <Box bg="brand.900" color="white" rounded="2xl" overflow="hidden">
                 <Image
                   src="/standespecial.png"
-                  alt="Stand Especial - Expo Inox 2026"
+                  alt="Stand Especial - Expo Inox 2027"
                   w="full"
                   h="260px"
                   objectFit="cover"
@@ -135,8 +135,15 @@ export default function SejaUmExpositorPage() {
           </Box>
 
           {/* Form Section */}
-          <Box maxW="3xl" mx="auto" w="full">
-            <Heading size="lg" mb={6} textAlign="center" color="brand.900">Reserve seu Espaço</Heading>
+          <Box id="compre-seu-stand" maxW="3xl" mx="auto" w="full" scrollMarginTop="140px">
+            <Heading size="lg" mb={2} textAlign="center" color="brand.900">Compre seu Stand</Heading>
+            <Text mb={6} textAlign="center" color="gray.600">
+              Preencha o formulário ou fale direto com a organização pelo WhatsApp{' '}
+              <Link href="https://wa.me/5531972580517" isExternal fontWeight="bold" color="brand.500">
+                +55 31 97258-0517
+              </Link>{' '}
+              ou pelo e-mail <b>diretoria@expoinox.com.br</b>.
+            </Text>
             <Box p={8} bg="white" rounded="xl" boxShadow="lg" border="1px solid" borderColor="gray.200">
               <GenericForm fields={FORM_FIELDS} formId="expositor" submitLabel="Solicitar Reserva" />
             </Box>

@@ -2,19 +2,21 @@
 
 import { Box, Container, Stack, Text, Link, SimpleGrid, Icon, Image, Flex } from '@chakra-ui/react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { usePathname } from 'next/navigation'
 import SponsorsSection from './SponsorsSection'
 
 export default function Footer() {
+  const pathname = usePathname()
   return (
     <Box bg="brand.900" color="gray.200">
-      <SponsorsSection />
+      {pathname !== '/seja-um-expositor' && <SponsorsSection />}
       <Container as={Stack} maxW={'6xl'} py={10}>
         <SimpleGrid columns={{ base: 1, sm: 2, md: 4 }} spacing={8}>
           <Stack align={'flex-start'}>
             <Image
-              src="/logobranca.png"
-              alt="Expo Inox 2026"
-              h="50px"
+              src="/logo9branca.png"
+              alt="Expo Inox 2027 – 9ª edição"
+              h="70px"
               objectFit="contain"
               mb={3}
             />
@@ -32,10 +34,10 @@ export default function Footer() {
             <Text fontWeight={'500'} fontSize={'lg'} mb={2} color="brand.yellow400">
               LINKS RÁPIDOS
             </Text>
-            <Link href={'/expoinox-2026'}>Expo Inox 2026</Link>
+            <Link href={'/expoinox-2027'}>Expo Inox 2027</Link>
             <Link href={'/seja-um-expositor'}>Seja um Expositor</Link>
             <Link href={'/seja-um-patrocinador'}>Seja um Patrocinador</Link>
-            <Link href={'/compre-seu-ingresso'}>Ingressos</Link>
+            <Link href={'/retire-seu-ingresso'}>Ingresso Gratuito</Link>
           </Stack>
 
           <Stack align={'flex-start'}>
@@ -45,8 +47,8 @@ export default function Footer() {
             <Link href="mailto:diretoria@expoinox.com.br">
               diretoria@expoinox.com.br
             </Link>
-            <Link href="https://wa.me/5531997658318" isExternal display="inline-flex" alignItems="center" gap={2}>
-              <Icon as={FaWhatsapp} /> +55 31 99765-8318
+            <Link href="https://wa.me/5531972580517" isExternal display="inline-flex" alignItems="center" gap={2}>
+              <Icon as={FaWhatsapp} /> +55 31 97258-0517
             </Link>
             <Text>Timóteo - MG</Text>
           </Stack>
@@ -55,13 +57,17 @@ export default function Footer() {
             <Text fontWeight={'500'} fontSize={'lg'} mb={2} color="brand.yellow400">
               REALIZAÇÃO
             </Text>
+            <Image src="/logos/imm.png" alt="IMM – Instituto Moreira Matos" h="64px" objectFit="contain" />
+            <Text fontSize="sm" color="brand.yellow400" mt={2}>PRODUÇÃO</Text>
             <Image
               src="/logos/maisvip.png"
               alt="MaisVip"
-              h="56px"
+              h="40px"
               objectFit="contain"
               filter="invert(1)"
             />
+            <Text fontSize="sm" color="brand.yellow400" mt={2}>CO-PRODUÇÃO</Text>
+            <Image src="/logos/abracce.png" alt="Abracce" h="72px" objectFit="contain" bg="white" p={1} rounded="md" />
           </Stack>
         </SimpleGrid>
       </Container>

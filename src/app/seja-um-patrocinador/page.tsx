@@ -18,27 +18,38 @@ export default function SejaUmPatrocinadorPage() {
     <Box>
       <PageHeader
         title="Seja um Patrocinador"
-        subtitle="Associe sua marca ao maior evento de negócios da região."
+        subtitle="Associe sua marca a um dos grandes eventos de negócios do Vale do Aço."
       />
 
       <Container maxW="container.xl" py={16}>
         <Stack spacing={12} direction={{ base: 'column', lg: 'row' }}>
           <Box flex="1">
-            <Heading size="lg" mb={6} color="brand.900">Por que patrocinar?</Heading>
+            <Heading size="lg" mb={6} color="brand.900">Por que patrocinar a Expo Inox?</Heading>
             <Stack spacing={4} fontSize="lg" color="gray.700">
               <Text>
-                A Expo Inox oferece visibilidade única para sua marca, conectando-a a um público
-                qualificado e decisor.
+                Associar sua marca à Expo Inox é investir em visibilidade, posicionamento
+                estratégico e relacionamento com um público diversificado, qualificado e
+                formador de opinião.
               </Text>
               <Text>
-                Temos cotas de patrocínio que se adequam aos objetivos de marketing da sua empresa.
+                É uma oportunidade de fortalecer a presença da sua empresa no Vale do Aço,
+                ampliar conexões comerciais, aproximar-se de potenciais clientes e associar
+                sua marca a um dos grandes eventos de negócios, desenvolvimento e
+                entretenimento da região.
               </Text>
+              <Text fontWeight="bold">
+                Temos diferentes cotas de patrocínio, desenvolvidas para atender aos
+                objetivos de comunicação, marketing e posicionamento da sua empresa.
+              </Text>
+              <Text>Faça parte de um evento que conecta marcas, pessoas e oportunidades.</Text>
               <Text fontWeight="bold" color="brand.600">
-                Entre em contato conosco para receber o Mídia Kit completo.
+                Entre em contato e solicite o Mídia Kit completo.
               </Text>
               <Text fontSize="sm" color="gray.500" mt={4}>
-                Ou envie um e-mail diretamente para: <br />
-                <Text as="span" fontWeight="bold" color="brand.900">diretoria@expoinox.com.br</Text>
+                E-mail:{' '}
+                <Text as="a" href="mailto:diretoria@expoinox.com.br" fontWeight="bold" color="brand.900">
+                  diretoria@expoinox.com.br
+                </Text>
               </Text>
             </Stack>
           </Box>

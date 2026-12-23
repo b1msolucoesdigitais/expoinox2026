@@ -13,7 +13,8 @@ import {
 
 interface StatItem {
   label: string
-  value: number
+  value?: number // sem valor numérico, mostra `text`
+  text?: string
   iconSrc: string
   suffix?: string
   prefix?: string
@@ -64,42 +65,16 @@ function AnimatedCounter({
 
 export default function StatsSection() {
   const stats: StatItem[] = [
-    {
-      label: 'visitantes',
-      value: 30000,
-      iconSrc: '/icone1.png',
-      prefix: '+',
-    },
-    {
-      label: 'Palestras Técnicas',
-      value: 20,
-      iconSrc: '/icone2.png',
-    },
-    {
-      label: 'expositores',
-      value: 125,
-      iconSrc: '/icone3.png',
-      prefix: '+',
-    },
-    {
-      label: 'encontros de negócios',
-      value: 2500,
-      iconSrc: '/icone4.png',
-      prefix: '+',
-    },
-    {
-      label: 'área de exposição',
-      value: 20000,
-      iconSrc: '/icone5.png',
-      prefix: '+',
-      suffix: 'm²',
-    },
+    { label: 'visitantes previstos', value: 35000, iconSrc: '/icone1.png' },
+    { label: 'expositores esperados', value: 110, iconSrc: '/icone3.png', prefix: '~' },
+    { label: 'de negócios gerados', text: 'Centenas', iconSrc: '/icone4.png' },
+    { label: 'shows nacionais', value: 4, iconSrc: '/icone2.png' },
   ]
 
   return (
     <Box bg="gray.100" py={16}>
       <Container maxW="container.xl">
-        <SimpleGrid columns={{ base: 1, md: 3, lg: 5 }} spacing={10} alignItems="center">
+        <SimpleGrid columns={{ base: 2, lg: 4 }} spacing={10} alignItems="center">
           {stats.map((stat) => (
             <Stack key={stat.label} align="center" textAlign="center" spacing={3}>
               <Box
@@ -118,11 +93,11 @@ export default function StatsSection() {
                 />
               </Box>
               <Heading size="lg" color="brand.500">
-                <AnimatedCounter
-                  value={stat.value}
-                  prefix={stat.prefix}
-                  suffix={stat.suffix}
-                />
+                {stat.value === undefined ? (
+                  stat.text
+                ) : (
+                  <AnimatedCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+                )}
               </Heading>
               <Text
                 fontSize="sm"

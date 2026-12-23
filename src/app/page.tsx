@@ -27,6 +27,8 @@ import NextLink from 'next/link'
 import { FaPlay } from 'react-icons/fa'
 import NewsSection from '@/components/NewsSection'
 
+const HERO_VIDEO_ID = 'sHL0qJGbGeE'
+
 export default function Home() {
   // State for map modal
   const { isOpen: isMapOpen, onOpen: onMapOpen, onClose: onMapClose } = useDisclosure()
@@ -47,23 +49,32 @@ export default function Home() {
         display="flex"
         alignItems="center"
       >
-        {/* Background Video */}
+        {/* Background Video (YouTube, mudo e em loop) */}
         <Box
-          as="video"
-          autoPlay
-          loop
-          muted
-          playsInline
           position="absolute"
-          top={0}
-          left={0}
-          width="100%"
-          height="100%"
-          objectFit="cover"
+          inset={0}
           zIndex={0}
           opacity={0.4}
+          overflow="hidden"
+          pointerEvents="none"
+          sx={{ containerType: 'size' }}
         >
-          <source src="/video/expoinox2026.mp4" type="video/mp4" />
+          <Box
+            as="iframe"
+            src={`https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${HERO_VIDEO_ID}&controls=0&playsinline=1&rel=0&modestbranding=1`}
+            title="Vídeo de fundo Expoinox 2027"
+            allow="autoplay; encrypted-media"
+            aria-hidden
+            tabIndex={-1}
+            position="absolute"
+            top="50%"
+            left="50%"
+            transform="translate(-50%, -50%)"
+            border={0}
+            // cobre a área inteira mantendo 16:9, como object-fit: cover
+            w="max(100cqw, 177.78cqh)"
+            h="max(100cqh, 56.25cqw)"
+          />
         </Box>
 
         {/* Overlay Gradient */}
@@ -157,25 +168,15 @@ export default function Home() {
             <Stack spacing={1} align={{ base: 'center', md: 'flex-start' }} textAlign={{ base: 'center', md: 'left' }}>
               <Heading size="md">
                 <Text as="span" color="brand.yellow400" fontWeight="bold">
-                  04 a 06 de Junho de 2026
+                  19 a 21 de Agosto de 2027
                 </Text>
               </Heading>
               <Text fontSize="sm">
-                Garanta agora mesmo o seu ingresso de forma antecipada.
+                Uma nova edição vem aí. Entrada gratuita nos três dias.
               </Text>
             </Stack>
-            <Button
-              size="lg"
-              colorScheme="yellow"
-              px={10}
-              onClick={() =>
-                window.open(
-                  'https://checkout.maisvip.com.br/expoinox-2026',
-                  '_blank'
-                )
-              }
-            >
-              COMPRAR INGRESSOS
+            <Button as={NextLink} href="/retire-seu-ingresso" size="lg" colorScheme="yellow" px={10}>
+              RETIRE SEU INGRESSO GRATUITO
             </Button>
           </Flex>
         </Container>
@@ -236,8 +237,8 @@ export default function Home() {
                 transition="0.2s"
               >
                 <Image
-                  src="/mapa.png"
-                  alt="Mapa do Evento Expo Inox 2026"
+                  src="/mapa.jpg"
+                  alt="Mapa do Evento Expo Inox 2027"
                   w="full"
                   h="auto"
                   objectFit="contain"
@@ -269,8 +270,8 @@ export default function Home() {
           <ModalCloseButton color="white" size="lg" zIndex={10} />
           <ModalBody p={0} display="flex" justifyContent="center" alignItems="center">
             <Image
-              src="/mapa.png"
-              alt="Mapa do Evento Expo Inox 2026"
+              src="/mapa.jpg"
+              alt="Mapa do Evento Expo Inox 2027"
               maxH="90vh"
               objectFit="contain"
               rounded="md"
@@ -286,14 +287,13 @@ export default function Home() {
           <ModalCloseButton color="white" size="lg" zIndex={10} top="-40px" />
           <ModalBody p={0}>
             <AspectRatio ratio={16 / 9}>
-              <video
-                controls
-                autoPlay
-                style={{ width: '100%', height: '100%', borderRadius: '8px' }}
-              >
-                <source src="/video/expoinox2026.mp4" type="video/mp4" />
-                Seu navegador não suporta a tag de vídeo.
-              </video>
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${HERO_VIDEO_ID}?autoplay=1&rel=0`}
+                title="Expoinox 2027 – 9ª edição"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                style={{ width: '100%', height: '100%', border: 0, borderRadius: '8px' }}
+              />
             </AspectRatio>
           </ModalBody>
         </ModalContent>
@@ -359,25 +359,26 @@ function AboutSection() {
           <Stack spacing={6}>
             <Box>
               <Heading size="2xl" color="brand.900" mb={2}>
-                Expoinox – 8ª edição
+                Expoinox 2027 – 9ª edição
               </Heading>
               <Box w="80px" h="4px" bg="brand.500" mb={6} />
             </Box>
             <Text fontSize="lg" color="gray.700">
-              A EXPOINOX nasceu com a missão de impulsionar o desenvolvimento de Timóteo
-              e de todo o Vale do Aço. Ao longo de quase uma década, a feira se consolidou
-              como um evento estratégico de negócios, capaz de movimentar intensamente a
-              economia local e regional.
+              A Expo Inox nasceu com o propósito de impulsionar o desenvolvimento econômico
+              de Timóteo e das cidades que integram o Vale do Aço. Lançada em 2017, a
+              iniciativa chega, em 2027, a uma trajetória de 10 anos, com oito edições
+              realizadas e uma história marcada pelo fortalecimento dos negócios, pela
+              geração de oportunidades e pela valorização da economia regional.
             </Text>
             <Text fontSize="lg" color="gray.700">
-              Cada edição reúne indústria, comércio e serviços em um ambiente planejado
-              para gerar visibilidade, relacionamento e resultados concretos para as
-              empresas participantes.
+              Em 2027, a Expo Inox chega à sua 9ª edição, mantendo sua essência como feira
+              de negócios, mas ampliando sua proposta de valor, com mais conteúdo,
+              relacionamento, inovação e experiências para expositores e visitantes.
             </Text>
             <Stack direction={{ base: 'column', md: 'row' }} spacing={6} pt={4} align="center">
               <Button
                 as={NextLink}
-                href="/expoinox-2026"
+                href="/expoinox-2027"
                 colorScheme="brand"
                 size="lg"
               >
@@ -386,8 +387,8 @@ function AboutSection() {
               <Stack spacing={0} fontSize="sm" color="gray.700" textAlign={{ base: 'center', md: 'left' }}>
                 <Text fontWeight="bold">FALE COM A ORGANIZAÇÃO</Text>
                 <Text fontWeight="bold">
-                  <NextLink href="https://wa.me/5531997658318" target="_blank">
-                    +55 31 99765-8318
+                  <NextLink href="https://wa.me/5531972580517" target="_blank">
+                    +55 31 97258-0517
                   </NextLink>
                 </Text>
               </Stack>
@@ -397,7 +398,7 @@ function AboutSection() {
           <Box>
             <Image
               src="/expoimg.png"
-              alt="Imagem institucional da Expo Inox 2026"
+              alt="Imagem institucional da Expo Inox 2027"
               w="full"
               h="auto"
               objectFit="contain"
@@ -411,42 +412,29 @@ function AboutSection() {
 
 // ─── Programação ────────────────────────────────────────────────────────────
 
+const DAY_EVENTS = [
+  { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos – entrada gratuita mediante retirada antecipada do ingresso.' },
+  { time: '18h00 – 23h00', label: 'Feira e Estandes', type: 'exposicao', desc: 'Áreas comercial, industrial, supermercadista e espaços especiais.' },
+]
+
 const SCHEDULE = [
   {
-    day: '04',
+    day: '19',
     weekday: 'Quinta-feira',
-    date: '04 de Junho',
-    events: [
-      { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos – início oficial da Expo Inox 2026.' },
-      { time: '18h00 – 23h00', label: 'Exibição dos Estandes', type: 'exposicao', desc: 'Pavilhões de Indústria, Comércio e Serviços abertos ao público.' },
-      { time: '23h00', label: 'Show de Abertura', type: 'show', desc: 'Banda a confirmar – aquece o palco principal.' },
-      { time: '00h00', label: 'Show Principal · Israel Salazar', type: 'showprincipal', desc: 'A grande atração da noite de quinta-feira.' },
-      { time: '01h30', label: 'Encerramento', type: 'encerramento', desc: 'Encerramento das atividades do primeiro dia.' },
-    ],
+    date: '19 de Agosto',
+    events: [...DAY_EVENTS, { time: '23h00', label: 'Show Gospel', type: 'showprincipal', desc: 'Atração nacional – em breve.' }],
   },
   {
-    day: '05',
+    day: '20',
     weekday: 'Sexta-feira',
-    date: '05 de Junho',
-    events: [
-      { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos para o segundo dia de evento.' },
-      { time: '18h00 – 23h00', label: 'Exibição dos Estandes', type: 'exposicao', desc: 'Pavilhões de Indústria, Comércio e Serviços abertos ao público.' },
-      { time: '23h00', label: 'Show de Abertura', type: 'show', desc: 'Banda a confirmar – aquece o palco principal.' },
-      { time: '01h00', label: 'Show Principal · Dino Fonseca', type: 'showprincipal', desc: 'A grande atração da noite de sexta-feira.' },
-      { time: '03h00', label: 'Encerramento', type: 'encerramento', desc: 'Encerramento das atividades do segundo dia.' },
-    ],
+    date: '20 de Agosto',
+    events: [...DAY_EVENTS, { time: '23h00', label: 'Show de Rock', type: 'showprincipal', desc: 'Atração nacional – em breve.' }],
   },
   {
-    day: '06',
+    day: '21',
     weekday: 'Sábado',
-    date: '06 de Junho',
-    events: [
-      { time: '18h00', label: 'Abertura ao Público', type: 'abertura', desc: 'Portões abertos para o grande dia final.' },
-      { time: '18h00 – 23h00', label: 'Exibição dos Estandes', type: 'exposicao', desc: 'Pavilhões de Indústria, Comércio e Serviços abertos ao público.' },
-      { time: '23h00', label: 'Show de Abertura', type: 'show', desc: 'Banda a confirmar – aquece o palco principal.' },
-      { time: '01h00', label: 'Show Principal · Alexandre Pires', type: 'showprincipal', desc: 'A grande atração da noite de encerramento.' },
-      { time: '04h00', label: 'Encerramento Oficial', type: 'encerramento', desc: 'Encerramento da 8ª edição da Expo Inox.' },
-    ],
+    date: '21 de Agosto',
+    events: [...DAY_EVENTS, { time: '23h00', label: 'A mistura perfeita do pagode com o sertanejo', type: 'showprincipal', desc: 'Atrações nacionais – em breve.' }],
   },
 ]
 
@@ -485,14 +473,14 @@ function ProgramacaoSection() {
       <Container maxW="container.xl" position="relative" zIndex={1}>
         <VStack spacing={3} mb={14} textAlign="center">
           <Badge colorScheme="yellow" fontSize="xs" px={3} py={1} rounded="full" letterSpacing="widest">
-            04 · 05 · 06 DE JUNHO DE 2026
+            19 · 20 · 21 DE AGOSTO DE 2027
           </Badge>
           <Heading size="2xl" fontWeight="extrabold" letterSpacing="tight">
-            PROGRAMAÇÃO OFICIAL
+            PROGRAMAÇÃO
           </Heading>
           <Box w="60px" h="3px" bg="brand.yellow400" rounded="full" />
           <Text fontSize="md" color="whiteAlpha.700" maxW="lg">
-            Confira a grade completa de atividades, palestras, shows e exposições ao longo dos três dias de evento.
+            A feira funciona das 18h às 23h. Depois, o palco assume com shows nacionais em todos os dias. As atrações serão reveladas em breve.
           </Text>
         </VStack>
 
@@ -593,18 +581,22 @@ function ProgramacaoSection() {
           ))}
         </SimpleGrid>
 
-        <Flex justify="center" mt={12}>
+        <VStack spacing={5} mt={12} textAlign="center">
+          <Text fontSize="lg" fontWeight="bold" maxW="2xl">
+            Saia na frente: baixe o app Clube MaisVip e seja um dos primeiros a retirar o
+            seu ingresso. São limitados e podem esgotar.
+          </Text>
           <Button
             as={NextLink}
-            href="/compre-seu-ingresso"
+            href="/retire-seu-ingresso"
             colorScheme="yellow"
             size="lg"
             px={12}
             fontWeight="bold"
           >
-            COMPRAR INGRESSOS
+            RETIRE SEU INGRESSO GRATUITO
           </Button>
-        </Flex>
+        </VStack>
       </Container>
     </Box>
   )

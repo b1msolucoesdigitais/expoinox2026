@@ -13,38 +13,35 @@ const CONTACT_FORM_FIELDS: FormField[] = [
   { name: 'message', label: 'Mensagem', type: 'textarea', required: true },
 ]
 
+const CONTACTS = [
+  { org: 'IMM', name: 'Pablo Matos', phone: '(31) 98671-6323', email: 'imm@expoinox.com.br' },
+  { org: 'MaisVip', name: 'Bruno Freire', phone: '(31) 97258-0517', email: 'diretoria@expoinox.com.br' },
+]
+
 export default function ContatoPage() {
   return (
     <Box>
       <PageHeader 
         title="Contatos" 
-        subtitle="Fale com a organização da Expo Inox 2026." 
+        subtitle="Fale com a organização da Expoinox 2027." 
       />
       
       <Container maxW="container.xl" py={16}>
         <SimpleGrid columns={{ base: 1, md: 3 }} spacing={10}>
           
-          <Stack align="center" textAlign="center" p={8} bg="white" rounded="xl" boxShadow="lg">
-            <Icon as={FaWhatsapp} w={10} h={10} color="green.500" />
-            <Heading size="md" mt={4} color="brand.900">WhatsApp</Heading>
-            <Text color="gray.600">Atendimento rápido</Text>
-            <Link
-              href="https://wa.me/5531997658318"
-              isExternal
-              fontWeight="bold"
-              fontSize="lg"
-              color="brand.500"
-            >
-              +55 31 99765-8318
-            </Link>
-          </Stack>
-
-          <Stack align="center" textAlign="center" p={8} bg="white" rounded="xl" boxShadow="lg">
-            <Icon as={FaEnvelope} w={10} h={10} color="brand.500" />
-            <Heading size="md" mt={4} color="brand.900">E-mail</Heading>
-            <Text color="gray.600">Diretoria e Comercial</Text>
-            <Text fontWeight="bold" fontSize="lg">diretoria@expoinox.com.br</Text>
-          </Stack>
+          {CONTACTS.map((c) => (
+            <Stack key={c.org} align="center" textAlign="center" p={8} bg="white" rounded="xl" boxShadow="lg">
+              <Icon as={FaWhatsapp} w={10} h={10} color="green.500" />
+              <Heading size="md" mt={4} color="brand.900">{c.org}</Heading>
+              <Text color="gray.600">{c.name}</Text>
+              <Link href={`https://wa.me/55${c.phone.replace(/\D/g, '')}`} isExternal fontWeight="bold" fontSize="lg" color="brand.500">
+                {c.phone}
+              </Link>
+              <Link href={`mailto:${c.email}`} fontWeight="bold">
+                <Icon as={FaEnvelope} mr={2} />{c.email}
+              </Link>
+            </Stack>
+          ))}
 
           <Stack align="center" textAlign="center" p={8} bg="white" rounded="xl" boxShadow="lg">
             <Icon as={FaMapMarkerAlt} w={10} h={10} color="red.500" />

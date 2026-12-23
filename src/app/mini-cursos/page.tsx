@@ -23,7 +23,7 @@ export default function MiniCursosPage() {
           <Box textAlign="center" maxW="2xl">
             <Heading size="lg" mb={6} color="brand.900">Programação em Breve</Heading>
             <Text fontSize="lg" color="gray.700">
-              Estamos finalizando a grade de mini cursos para a edição de 2026. 
+              Estamos finalizando a grade de mini cursos para a edição de 2027. 
               Cadastre-se abaixo para ser avisado assim que as inscrições abrirem.
             </Text>
           </Box>

@@ -12,14 +12,14 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL("https://expoinox.com.br"),
   title: {
-    default: "Expo Inox 2026 | Uma grande feira de negócios no Vale do Aço",
-    template: "%s | Expo Inox 2026",
+    default: "Expo Inox 2027 | Uma grande feira de negócios no Vale do Aço",
+    template: "%s | Expo Inox 2027",
   },
   description:
-    "Participe da Expo Inox 2026. De 4 a 6 de junho na Praça 1º de Maio, Timóteo - MG. Uma grande feira de negócios no Vale do Aço, com expositores, agenda de negócios, conteúdos técnicos e shows de encerramento.",
+    "Participe da Expo Inox 2027. De 19 a 21 de agosto na Praça 1º de Maio, Timóteo - MG. Uma grande feira de negócios no Vale do Aço, com expositores, agenda de negócios, entrada gratuita e shows nacionais.",
   keywords: [
     "Expo Inox",
-    "Expo Inox 2026",
+    "Expo Inox 2027",
     "feira de negócios",
     "Timóteo",
     "Vale do Aço",
@@ -39,24 +39,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     url: "/",
-    siteName: "Expo Inox 2026",
-    title: "Expo Inox 2026 | Uma grande feira de negócios no Vale do Aço",
+    siteName: "Expo Inox 2027",
+    title: "Expo Inox 2027 | Uma grande feira de negócios no Vale do Aço",
     description:
-      "Expo Inox 2026, de 4 a 6 de junho na Praça 1º de Maio em Timóteo - MG. Encontre expositores, agenda de negócios, conteúdo técnico e shows em um único evento.",
+      "Expo Inox 2027, de 19 a 21 de agosto na Praça 1º de Maio em Timóteo - MG. Encontre expositores, agenda de negócios, entrada gratuita e shows nacionais em um único evento.",
     images: [
       {
         url: "/feirastands.png",
         width: 1600,
         height: 900,
-        alt: "Vista geral dos stands da Expo Inox 2026",
+        alt: "Vista geral dos stands da Expo Inox 2027",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Expo Inox 2026 | Uma grande feira de negócios no Vale do Aço",
+    title: "Expo Inox 2027 | Uma grande feira de negócios no Vale do Aço",
     description:
-      "Participe da Expo Inox 2026, uma grande feira de negócios no Vale do Aço.",
+      "Participe da Expo Inox 2027, uma grande feira de negócios no Vale do Aço.",
     images: ["/feirastands.png"],
   },
   robots: {

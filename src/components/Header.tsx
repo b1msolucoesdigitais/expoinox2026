@@ -34,19 +34,19 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/' },
   {
-    label: 'Expo Inox 2026',
+    label: 'Expoinox 2027',
     children: [
-      { label: 'Sobre a Feira', href: '/expoinox-2026' },
+      { label: 'Sobre a Feira', href: '/expoinox-2027' },
       { label: 'Seja um Expositor', href: '/seja-um-expositor' },
       { label: 'Seja um Patrocinador', href: '/seja-um-patrocinador' },
     ],
   },
   { label: 'Programação', href: '/#programacao' },
-  { label: 'Agenda de Negócios', href: '/agenda-de-negocios' },
-  { label: 'Compre seu Ingresso', href: '/compre-seu-ingresso' },
+  { label: 'Compre seu Stand', href: '/seja-um-expositor#compre-seu-stand' },
+  { label: 'Retire seu Ingresso Gratuito', href: '/retire-seu-ingresso' },
   { label: 'Contatos', href: '/contato' },
+  { label: 'Expoinox na Imprensa', href: '/imprensa' },
 ]
 
 export default function Header() {
@@ -57,7 +57,7 @@ export default function Header() {
     <Box as="header" bg="brand.900" color="white" position="sticky" top={0} zIndex={1000} boxShadow="md">
       {/* Top Bar with Date/Location */}
       <Box bg="brand.yellow400" color="brand.900" py={1} px={4} textAlign="center" fontSize="sm" fontWeight="bold">
-        4 A 6 DE JUNHO · PRAÇA 1º DE MAIO · TIMÓTEO – MG
+        EXPOINOX 2027 · 9ª EDIÇÃO · 19 A 21 DE AGOSTO · UMA NOVA EDIÇÃO VEM AÍ
       </Box>
 
       <Flex h={24} alignItems="center" justifyContent="space-between" px={{ base: 4, md: 8 }} maxW="1200px" mx="auto">
@@ -67,8 +67,8 @@ export default function Header() {
           <Box>
             <NextLink href="/">
               <Image
-                src="/logobranca.png"
-                alt="Expo Inox 2026"
+                src="/logo9branca.png"
+                alt="Expo Inox 2027 – 9ª edição"
                 h="80px"
                 objectFit="contain"
               />
