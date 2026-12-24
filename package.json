@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build",
-    "start": "next start",
+    "start": "next start --keepAliveTimeout 120000",
     "lint": "eslint"
   },
   "dependencies": {
@@ -14,7 +14,7 @@
     "@chakra-ui/react": "^2.10.9",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "fast-xml-parser": "^5.3.2",
+    "fast-xml-parser": "^5.12.1",
     "framer-motion": "^11.18.2",
     "next": "16.4.6",
     "react": "19.2.0",
